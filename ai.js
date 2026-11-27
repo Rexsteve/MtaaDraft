@@ -3,9 +3,12 @@
 const MtaaAI=(()=>{
 const adj=[[1,3,4],[0,2,4],[1,5,4],[0,6,4],[0,1,2,3,5,6,7,8],[2,8,4],[3,7,4],[6,8,4],[5,7,4]];
 const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-// Starting nodes [stones, caps]: interlocked, no line on the board, balanced under perfect play.
-const START=[[6,8,1],[0,2,7]];
-const winLine=b=>lines.find(l=>b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])||null;
+// Each side starts lined up on one edge: stones on the bottom row, caps on the top row.
+// A player's own starting edge never counts as a win for them (no sliding out and back in);
+// the opposite edge does. Solved as a perfect-play draw from either side, so the start is fair.
+const START=[[6,7,8],[0,1,2]];
+const HOME={1:'678',2:'012'};
+const winLine=b=>lines.find(l=>{const o=b[l[0]];return o&&o===b[l[1]]&&o===b[l[2]]&&l.join('')!==HOME[o];})||null;
 function moves(b,p){const m=[];for(let i=0;i<9;i++)if(b[i]===p)for(const j of adj[i])if(!b[j])m.push({from:i,to:j});return m;}
 function apply(b,m,p){const n=b.slice();n[m.from]=0;n[m.to]=p;return n;}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
