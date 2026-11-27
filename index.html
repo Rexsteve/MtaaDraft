@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mtaa Draft</title>
+<meta name="description" content="Mtaa Draft: a Kenyan street game of stones vs bottle caps. Line up three to win.">
+<meta name="theme-color" content="#a84a2a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MTAA DRAFT</h1>
+  <div class="bar">
+    <div class="seg" id="modeSeg" role="group" aria-label="Game mode"><button data-v="ai">VS AI</button><button data-v="2p">2 PLAYER</button></div>
+    <div class="seg" id="diffSeg" role="group" aria-label="Difficulty"><button data-v="normal">NORMAL</button><button data-v="hard">HARD</button></div>
+    <button id="howBtn" class="pill">HOW TO PLAY</button>
+    <button id="muteBtn" class="pill" aria-label="Toggle sound">🔊</button>
+  </div>
+</header>
+<main>
+  <section class="hud">
+    <div class="badge" id="b0"><i class="mini body stone" data-i="0"></i><span>STONES</span><b id="s0">0</b></div>
+    <div class="badge" id="b1"><i class="mini body cap" data-i="0"></i><span>CAPS</span><b id="s1">0</b></div>
+  </section>
+  <p id="status" aria-live="polite"></p>
+  <div class="board">
+    <div class="field" id="field">
+      <svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H100V100H0Z M50 0V100 M0 50H100 M0 0L100 100 M100 0L0 100"/>
+      </svg>
+    </div>
+  </div>
+  <p id="streak"></p>
+  <button id="resetBtn" class="pill">NEW GAME</button>
+</main>
+<dialog id="how">
+  <h2>How to play</h2>
+  <p><b>Goal:</b> line up your 3 pieces in a row, column or diagonal. All 6 pieces are on the board from the start.</p>
+  <p><b>Move:</b> on your turn, slide one of your pieces along a drawn line to a connected empty spot. The centre connects to all 8 outer spots. Corners and side spots only follow the lines, so a side spot cannot jump to a corner.</p>
+  <p><b>No draws:</b> if you have no space to move into, you lose. Stones go first on the first round, and the starter alternates after each game. Scores and win streak are saved on this device.</p>
+  <form method="dialog"><button class="pill">GOT IT</button></form>
+</dialog>
+<canvas id="fx"></canvas>
+<script src="audio.js"></script>
+<script src="ai.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
