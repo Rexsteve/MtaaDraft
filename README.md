@@ -8,11 +8,6 @@ Open `index.html` in a browser, or serve the folder:
     npx serve .
     # or: python3 -m http.server 8000
 
-## Deploy to Vercel (free)
-1. Push this folder to a GitHub repo.
-2. Go to vercel.com/new, import the repo.
-3. Leave Framework Preset as "Other", with no build command and no output directory, then click Deploy.
-
 (CLI alternative: `npx vercel --prod` inside this folder.)
 
 ## Files
